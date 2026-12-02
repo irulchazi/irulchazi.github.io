@@ -1,0 +1,27 @@
+Official company logo assets, downloaded 2026-12-02.
+Original artwork is preserved. Company-strip logos use a monochrome display filter.
+The Google and AWS credential logos are shown in their original colors.
+
+Vizalogix
+Website: https://www.vizalogix.com/
+Asset: https://www.vizalogix.com/wp-content/uploads/2024/12/cropped-VIZALOGIX-01@2x-3.png
+
+Populix
+Website: https://populix.co/id
+Asset: https://strapi-cdn.populix.co/populix_white_aa5611cb6b.svg
+
+BitHealth
+Website: https://bithealth.co.id/
+Asset: https://cdn.prod.website-files.com/6927ba036020149f26444756/6927baabb65980493dcb6735_a-logo-bithealth-default.svg
+
+Siloam Hospitals
+Website: https://www.siloamhospitals.com/
+Asset: https://www.siloamhospitals.com/assets/logo-white-nQELLrmw.png
+
+Google
+Website: https://about.google/
+Asset: https://www.gstatic.com/images/branding/product/2x/googleg_48dp.png
+
+Amazon Web Services
+Website: https://aws.amazon.com/
+Asset: https://a0.awsstatic.com/libra-css/images/logos/aws_smile-header-desktop-en-white_59x35.png

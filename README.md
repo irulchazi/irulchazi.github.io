@@ -1,46 +1,45 @@
-## [Pandora Doc (irulchazi.github.io)](https://irulchazi.github.io/)
+# Chairul Rozikin
 
-Personal Documentation Website, Built using Docusaurus, Hosted on Github Pages.
+A concise personal profile built with Svelte 5, SvelteKit 3, TypeScript, and scoped CSS. The dark design includes selected experience, expertise, credentials, and contact links. Fonts are self-hosted; the site makes no third-party font requests.
 
-## Trivia
+## Local development
 
-Pandora Doc insipred from Pandora's Box, an artifact in Greek mythology connected with the myth of Pandora.
+Use Node 24 (see `.nvmrc`) and npm.
 
-`"Any source of great and unexpected troubles"`
+```sh
+nvm use
+npm ci
+npm run dev
+```
 
-`"A present which seems valuable but which in reality is a curse"`
+Open the local URL printed by Vite.
 
-Or any description may be fit about this artifact, yet the essence still the same... 
+```sh
+npm run check   # Svelte and TypeScript diagnostics
+npm run build   # Prerender the static site to build/
+npm run preview # Preview the production build
+```
 
-Knowledge is like two different sides of a coin, you can use it for a good sake or for your evil purpose, it's up to you...
+## Content and design
 
-## Information
+- Edit `src/lib/profile.ts` to update profile facts, expertise, experience, and credentials.
+- Edit `src/routes/+page.svelte` to change the page composition and introductory copy.
+- Edit `src/routes/site.css` to change the layout, colors, typography, and responsive styles.
+- The decorative SVG data-flow diagram is in `src/lib/components/DataFlow.svelte`. It respects reduced-motion preferences.
+- Update the current role and credentials when they change. The copyright year reflects the most recent build.
 
-Built using Docusaurus, Docusaurus itself built using React, so you need little knowledge in React JS, but mostly all of documentation written in Markdown.
+The supplied CV is private reference material. Its filename is ignored by Git, it is outside `static/`, and it is not included in the deployment artifact. The published summary excludes the phone number, exact location, and credential IDs. Contact uses email and LinkedIn links; no backend or form service is required.
 
-List of Branch:
-- master (build from circle ci, contain build folder from npm run build)
-- source (main repository for development, checkout to this branch to start developing or you can install docusaurus from scratch using `npm install --global docusaurus-init` and then just run `docusaurus-init`)
+## GitHub Pages
 
-You can visit [Official Docusaurus Website](https://docusaurus.io/) to find more info about Docusaurus.
+This checkout is prepared for the account site at `https://irulchazi.github.io/`, with an empty base path. The folder initially had no Git repository or remote; no repository was created or pushed as part of implementation.
 
-## License
+1. Add this source to the `irulchazi/irulchazi.github.io` repository on the `main` branch, retaining `.gitignore` so the CV stays local.
+2. In the repository, choose **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+3. Push to `main`, or run **Deploy to GitHub Pages** from the Actions tab.
 
-[![GitHub license](https://img.shields.io/github/license/irulchazi/irulchazi.github.io?style=plastic)](https://github.com/irulchazi/irulchazi.github.io/blob/master/LICENSE)
+The workflow installs from the lockfile, checks Svelte/TypeScript, builds the site, and deploys only `build/`. Pull requests run the checks and build without deploying. No personal access token or third-party hosting account is needed; deployment uses the workflow's scoped GitHub token.
 
-This project is licensed under the terms of the [MIT license](/LICENSE).
+The static adapter prerenders the homepage, preserving content when JavaScript is disabled. `static/404.html` provides a standalone error page for GitHub Pages. Search metadata includes the canonical URL, Open Graph tags, robots.txt, and sitemap.xml.
 
-## Build Status
-
-Check  Build Status below:
-
-[![CircleCI](https://circleci.com/gh/irulchazi/irulchazi.github.io/tree/source.svg?style=svg)](https://circleci.com/gh/irulchazi/irulchazi.github.io/tree/source) - `source` branch
-
-[![CircleCI](https://circleci.com/gh/irulchazi/irulchazi.github.io/tree/master.svg?style=svg)](https://circleci.com/gh/irulchazi/irulchazi.github.io/tree/master) - `master` branch
-
-## Roadmap
-
-Coming Soon Features:
-
-- [ ] Update Content (Seriously, it'll take a long time, I'll try to update periodically once a week)
-- [ ] Search feature using Docsearch by Algolia (The End of January 2020 - Mid February 2020)
+If moving to a different domain, update `profile.url` in `src/lib/profile.ts`, `paths.origin` in `vite.config.ts`, and the URLs in `static/robots.txt` and `static/sitemap.xml`. A project site hosted below a repository path also needs that base path in the SvelteKit configuration and matching 404-page links.

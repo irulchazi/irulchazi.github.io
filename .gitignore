@@ -1,12 +1,28 @@
-.DS_Store
-
 node_modules
 
-lib/core/metadata.js
-lib/core/MetadataBlog.js
+# Private source material; never publish the complete CV.
+/Chairul_Rozikin_Curriculum_Vitae.pdf
+/.sites-runtime
 
-website/translated_docs
-website/build/
-website/yarn.lock
-website/node_modules
-website/i18n/*
+# Output
+.output
+.vercel
+.netlify
+.wrangler
+.cloudflare
+/.svelte-kit
+/build
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
