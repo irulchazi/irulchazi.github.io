@@ -32,11 +32,12 @@ The supplied CV is private reference material. Its filename is ignored by Git, i
 
 ## GitHub Pages
 
-This checkout is prepared for the account site at `https://irulchazi.github.io/`, with an empty base path. The folder initially had no Git repository or remote; no repository was created or pushed as part of implementation.
+This checkout is prepared for the account site at `https://irulchazi.github.io/`, with an empty base path. The `source` branch holds ongoing work; `master` is the default branch and deployment target.
 
-1. Add this source to the `irulchazi/irulchazi.github.io` repository on the `main` branch, retaining `.gitignore` so the CV stays local.
+1. Merge website changes from `source` into `master` in the `irulchazi/irulchazi.github.io` repository, retaining `.gitignore` so the CV stays local.
 2. In the repository, choose **Settings → Pages → Build and deployment → Source → GitHub Actions**.
-3. Push to `main`, or run **Deploy to GitHub Pages** from the Actions tab.
+3. Under **Settings → Environments → github-pages**, ensure deployment branch rules allow `master`.
+4. Push to `master`, or run **Deploy to GitHub Pages** from the Actions tab with `master` selected.
 
 The workflow installs from the lockfile, checks Svelte/TypeScript, builds the site, and deploys only `build/`. Pull requests run the checks and build without deploying. No personal access token or third-party hosting account is needed; deployment uses the workflow's scoped GitHub token.
 
